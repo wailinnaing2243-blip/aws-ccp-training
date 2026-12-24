@@ -344,8 +344,8 @@ function Results({ s, home, start }) {
               <b className="good">Correct — {names(q.k)}</b>
             </p>
             <p lang="my">{q.e}</p>
-            <a href={"/#lesson-" + q.l} target="_blank">
-              Review lesson · {q.title} ↗
+            <a href={"/#lesson-" + q.l}>
+              Review lesson · {q.title}
             </a>
           </details>
         );
@@ -433,8 +433,8 @@ export default function Exam() {
               Cloud<span>Study</span>
             </div>
           </a>
-          <a href="/" target="_blank">
-            Study path ↗
+          <a href="/">
+            Study path
           </a>
         </nav>
       </header>

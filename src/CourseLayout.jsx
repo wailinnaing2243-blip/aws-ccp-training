@@ -19,13 +19,8 @@ export function CourseHeader({ progress }) {
             Cloud<span>Study</span>
           </div>
         </a>
-        <a
-          className="mockLink"
-          target="_blank"
-          rel="noopener"
-          href="/mock-exam"
-        >
-          Mock exam ↗
+        <a className="mockLink" href="/mock-exam">
+          Mock exam →
         </a>
         <div className="progress row" id="progress">
           {progress}
