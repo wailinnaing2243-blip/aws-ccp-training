@@ -1,6 +1,4 @@
-import "./course.css";
 import React, { useState, useEffect, useRef } from "react";
-import { createRoot } from "react-dom/client";
 import { courses, review } from "./course-data";
 import { paths, symbols, colors } from "./icons";
 import { CourseHeader, Hero, Tools, Footer } from "./CourseLayout";
@@ -197,7 +195,7 @@ function currentLesson() {
   const i = Number(location.hash.match(/^#lesson-(\d+)$/)?.[1]) - 1;
   return courses[i] ? i : -1;
 }
-function Course() {
+export default function Course() {
   const [index, setIndex] = useState(currentLesson),
     [term, setTerm] = useState(""),
     [filter, setFilter] = useState(0);
@@ -433,4 +431,3 @@ function Course() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(<Course />);

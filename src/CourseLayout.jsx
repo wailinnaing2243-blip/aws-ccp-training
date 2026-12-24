@@ -23,7 +23,7 @@ export function CourseHeader({ progress }) {
           className="mockLink"
           target="_blank"
           rel="noopener"
-          href="AWS-CCP-Mock-Exam.html"
+          href="/mock-exam"
         >
           Mock exam ↗
         </a>

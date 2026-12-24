@@ -1,6 +1,4 @@
-import "./exam.css";
 import React, { useEffect, useState } from "react";
-import { createRoot } from "react-dom/client";
 import Artwork from "./Artwork";
 import { bank, domains, weights, colors, key } from "./exam-data";
 
@@ -346,7 +344,7 @@ function Results({ s, home, start }) {
               <b className="good">Correct — {names(q.k)}</b>
             </p>
             <p lang="my">{q.e}</p>
-            <a href={"index.html#lesson-" + q.l} target="_blank">
+            <a href={"/#lesson-" + q.l} target="_blank">
               Review lesson · {q.title} ↗
             </a>
           </details>
@@ -355,7 +353,7 @@ function Results({ s, home, start }) {
     </>
   );
 }
-function Exam() {
+export default function Exam() {
   const [s, setSession] = useState(load),
     [page, setPage] = useState(s.ids && !s.done ? "attempt" : "home"),
     [notice, setNotice] = useState("");
@@ -420,7 +418,7 @@ function Exam() {
     <>
       <header>
         <nav>
-          <a className="brand row" href="index.html">
+          <a className="brand row" href="/">
             <svg width="39" height="39" viewBox="0 0 40 40">
               <rect width="40" height="40" rx="12" fill="#6549df" />
               <path
@@ -435,7 +433,7 @@ function Exam() {
               Cloud<span>Study</span>
             </div>
           </a>
-          <a href="index.html" target="_blank">
+          <a href="/" target="_blank">
             Study path ↗
           </a>
         </nav>
@@ -471,4 +469,3 @@ function Exam() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(<Exam />);
