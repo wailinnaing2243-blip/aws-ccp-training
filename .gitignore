@@ -1,0 +1,5 @@
+node_modules/
+/dist/
+/assets/
+/index.html
+/AWS-CCP-Mock-Exam.html
