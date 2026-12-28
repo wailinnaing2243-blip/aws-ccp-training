@@ -4,7 +4,7 @@ import { bank, domains, weights, colors, key } from "./exam-data";
 
 const all = bank.map((_, i) => i),
   pool = (d) => all.filter((i) => bank[i].d === d);
-const forms = ["Exam A", "Exam B", "Exam C", "Exam D", "Exam E", "Mixed exam"];
+const forms = ["Exam A", "Exam B", "Exam C", "Exam D", "Exam E", "Exam F", "Mixed exam"];
 function shuffled(items) {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -14,7 +14,7 @@ function shuffled(items) {
   return copy;
 }
 function fullExam(mode) {
-  if (["Exam C", "Exam D", "Exam E"].includes(mode))
+  if (["Exam C", "Exam D", "Exam E", "Exam F"].includes(mode))
     return all.filter((id) => bank[id].form === mode);
   return [16, 19, 22, 8].flatMap((count, d) => {
     const ids = pool(d);
@@ -87,7 +87,7 @@ function Home({ session, start, review }) {
                 className={i === 0 ? "primary" : ""}
                 onClick={() => start(fullExam(mode), mode, true)}
               >
-                {mode} {i === 5 ? "↻" : "→"}
+                {mode} {mode === "Mixed exam" ? "↻" : "→"}
               </button>
             ))}
           </div>
@@ -97,8 +97,9 @@ function Home({ session, start, review }) {
         <section>
           <h2>Choose your exam</h2>
           <p>
-            Exams A through E each have 65 questions with no shared items. Mixed
-            exams draw from the full bank of 332 questions.
+            Exams A through F each have 65 questions with no shared items. Mixed
+            exams draw from the full bank of {bank.length} questions. Exam F covers
+            all 19 CLF-C02 exam objectives.
           </p>
           <p>
             Every new attempt shuffles questions and answer choices. Resuming
@@ -297,6 +298,7 @@ function Results({ s, home, start }) {
           <p>
             {n - misses.length} of {n} correct · {misses.length} missed
           </p>
+          <p>Your practice percentage counts every question equally. AWS reports a scaled exam score.</p>
           <div className="row">
             <button onClick={home}>Back to home</button>
             {!!misses.length && (
@@ -344,8 +346,8 @@ function Results({ s, home, start }) {
               <b className="good">Correct — {names(q.k)}</b>
             </p>
             <p lang="my">{q.e}</p>
-            <a href={"/#lesson-" + q.l}>
-              Review lesson · {q.title}
+            <a href={"/#lesson-" + q.l + (q.task ? "-task-" + q.task : "")}>
+              Review lesson · {q.title}{q.task && " · CLF-C02 " + q.task}
             </a>
           </details>
         );

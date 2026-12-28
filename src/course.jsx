@@ -191,12 +191,12 @@ function Sidebar({ index, done }) {
     </details>
   );
 }
-function currentLesson() {
-  const i = Number(location.hash.match(/^#lesson-(\d+)$/)?.[1]) - 1;
+function currentLesson(hash) {
+  const i = Number(hash.match(/^#lesson-(\d+)(?:-task-\d+\.\d+)?$/)?.[1]) - 1;
   return courses[i] ? i : -1;
 }
 export default function Course() {
-  const [index, setIndex] = useState(currentLesson),
+  const [hash, setHash] = useState(() => location.hash),
     [term, setTerm] = useState(""),
     [filter, setFilter] = useState(0);
   const [saved, setSaved] = useState(() => read("saved", [])),
@@ -214,18 +214,23 @@ export default function Course() {
     }
   }
   useEffect(() => {
-    const change = () => setIndex(currentLesson());
+    const change = () => setHash(location.hash);
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
+  const index = currentLesson(hash);
   const course = courses[index];
   useEffect(() => {
     if (course) {
       setLast(course.id);
       write("last", course.id);
     }
-    window.scrollTo(0, 0);
   }, [course]);
+  useEffect(() => {
+    const heading = document.getElementById(hash.slice(1));
+    if (hash.includes("-task-") && heading) heading.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [hash]);
   function bookmark(c) {
     const active = saved.includes(c.id);
     return (

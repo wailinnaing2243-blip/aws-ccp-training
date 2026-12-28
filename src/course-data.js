@@ -98,4 +98,17 @@ add('Cost Allocation & Optimization',4,'အဖွဲ့အလိုက် ကု
 review.content=review.content.replaceAll('<h3>12.','<h3>20.')
 courses.push(review)
 
+import { scenarioLessons } from "./scenario-lessons.js";
+
+for (const { lesson, objective, heading, body, prompt, reasoning } of scenarioLessons) {
+  courses[lesson - 1].content +=
+    `<h3 id="lesson-${lesson}-task-${objective}">CLF-C02 ${objective} · ${heading}</h3><p lang="my">${body}</p>` +
+    `<div class="callout"><p><b>Apply it</b> · ${prompt}</p><details><summary>Show reasoning</summary><p lang="my">${reasoning}</p></details></div>`;
+}
+
+review.content += '<h3>CLF-C02 study checklist</h3><p>အောက်ပါအကြောင်းအရာတိုင်းကို ကိုယ့်စကားနဲ့ ရှင်းပြကြည့်ပါ။ ပြီးရင် Exam F ကို အချိန်သတ်မှတ်ပြီး ဖြေပါ။ မှားတဲ့မေးခွန်းတိုင်းမှာ သက်ဆိုင်ရာ lesson ကို ပြန်ဖတ်ပြီး ကျန်ရွေးချယ်စရာတွေ ဘာကြောင့် မကိုက်လဲ ရှင်းပြကြည့်ပါ။</p><ul>' +
+  scenarioLessons.map(({ lesson, objective, heading }) =>
+    `<li><a href="#lesson-${lesson}-task-${objective}">${objective} · ${heading}</a></li>`
+  ).join('') + '</ul><p><a href="/mock-exam">Open the mock exams →</a></p>';
+
 export { courses, review };
