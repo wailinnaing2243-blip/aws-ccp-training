@@ -99,6 +99,7 @@ review.content=review.content.replaceAll('<h3>12.','<h3>20.')
 courses.push(review)
 
 import { scenarioLessons } from "./scenario-lessons.js";
+import { caseStudies } from "./case-studies.js";
 
 for (const { lesson, objective, heading, body, prompt, reasoning } of scenarioLessons) {
   courses[lesson - 1].content +=
@@ -110,5 +111,17 @@ review.content += '<h3>CLF-C02 study checklist</h3><p>အောက်ပါအ�
   scenarioLessons.map(({ lesson, objective, heading }) =>
     `<li><a href="#lesson-${lesson}-task-${objective}">${objective} · ${heading}</a></li>`
   ).join('') + '</ul><p><a href="/mock-exam">Open the mock exams →</a></p>';
+
+const studyLinks = [];
+for (const study of caseStudies) {
+  const { title, domain, lead, sections, tip, quiz, source, sourceName, relatedLesson } = study;
+  add(title, domain, lead, sections, tip, quiz);
+  const chapter = courses.at(-1);
+  chapter.content += `<p><a href="${source}">AWS reference · ${sourceName}</a></p>`;
+  const link = `<a href="#lesson-${courses.length}">${title}</a>`;
+  courses[relatedLesson - 1].content += `<p>Case study · ${link}</p>`;
+  studyLinks.push(`<li>${link}</li>`);
+}
+review.content += `<h3>Case studies by topic</h3><ul>${studyLinks.join("")}</ul>`;
 
 export { courses, review };

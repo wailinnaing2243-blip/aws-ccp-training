@@ -14,7 +14,7 @@ export const paths = {
   save: "M5 3h14v18l-7-5-7 5Z",
 };
 export const symbols =
-  "cloud globe box cpu stack db globe shield chart cloud stack chart shield shield cpu box chart cpu chart quiz".split(
+  "cloud globe box cpu stack db globe shield chart cloud stack chart shield shield cpu box chart cpu chart quiz cloud shield shield globe db stack box chart chart".split(
     " ",
   );
 export const colors = [

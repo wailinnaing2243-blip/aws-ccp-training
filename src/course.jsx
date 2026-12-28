@@ -422,10 +422,10 @@ export default function Course() {
                   disabled={!done.includes(course.id)}
                   onClick={() =>
                     (location.hash =
-                      course === review ? "home" : "lesson-" + (index + 2))
+                      index === courses.length - 1 ? "home" : "lesson-" + (index + 2))
                   }
                 >
-                  {course === review ? "Overview" : "Next lesson"} →
+                  {index === courses.length - 1 ? "Overview" : "Next lesson"} →
                 </button>
               </div>
             </article>
