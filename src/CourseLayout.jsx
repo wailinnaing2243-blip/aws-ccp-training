@@ -1,3 +1,4 @@
+import ThemeToggle from "./ThemeToggle";
 import React from "react";
 import Artwork from "./Artwork";
 export function CourseHeader({ progress }) {
@@ -22,6 +23,7 @@ export function CourseHeader({ progress }) {
         <a className="mockLink" href="/mock-exam">
           Mock exam →
         </a>
+        <ThemeToggle />
         <div className="progress row" id="progress">
           {progress}
         </div>

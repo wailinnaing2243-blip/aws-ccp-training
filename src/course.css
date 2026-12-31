@@ -1,17 +1,17 @@
 .callout {
   border-left: 4px solid var(--blue);
-  background: #edf4ff;
+  background: light-dark(#edf4ff, #203455);
   border-radius: 5px 11px 11px 5px;
   padding: 13px 16px;
   margin: 15px 0;
 }
 .callout.gold {
   border-color: #e3a332;
-  background: #fff7e5;
+  background: light-dark(#fff7e5, #49371f);
 }
 .callout.green {
   border-color: #168671;
-  background: #eaf8f4;
+  background: light-dark(#eaf8f4, #153c37);
 }
 .hlabel {
   font-size: 13px;
@@ -57,10 +57,10 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 12px 14px;
-  background: #fbfcfe;
+  background: light-dark(#fbfcfe, #252c42);
 }
 .tile b {
-  color: #1e467e;
+  color: light-dark(#1e467e, #bad7ff);
   display: block;
 }
 .tablewrap {
@@ -81,18 +81,18 @@ td {
   padding: 9px 11px;
 }
 th {
-  background: #eff4fb;
-  color: #203d69;
+  background: light-dark(#eff4fb, #252c42);
+  color: light-dark(#203d69, #bad7ff);
 }
 .examtip {
-  background: #fff7e4;
+  background: light-dark(#fff7e4, #49371f);
   border: 1px solid #f0d89b;
   border-radius: 12px;
   padding: 14px 16px;
   margin: 15px 0;
 }
 .examtip b {
-  color: #83580b;
+  color: light-dark(#83580b, #ffdb8c);
 }
 .quizbox {
   margin-top: 16px;
@@ -120,7 +120,7 @@ th {
   font-size: 15px;
 }
 .opt:hover {
-  background: #f1f5fb;
+  background: light-dark(#f1f5fb, #252c42);
 }
 .opt input {
   accent-color: var(--blue);
@@ -133,12 +133,12 @@ th {
   margin-top: 7px;
 }
 .right {
-  background: #e9f7f1;
-  color: #176a4e;
+  background: light-dark(#e9f7f1, #153c37);
+  color: light-dark(#176a4e, #72e6bd);
 }
 .wrong {
-  background: #fff0ee;
-  color: #963d35;
+  background: light-dark(#fff0ee, #48282f);
+  color: light-dark(#963d35, #ffaaa0);
 }
 .actions {
   display: flex;
@@ -150,15 +150,15 @@ th {
 .btn {
   border: 0;
   border-radius: 10px;
-  background: var(--blue);
+  background: #6346db;
   color: #fff;
   font: inherit;
   padding: 9px 15px;
   cursor: pointer;
 }
 .btn.light {
-  background: #e8eef7;
-  color: #203754;
+  background: light-dark(#e8eef7, #252c42);
+  color: light-dark(#203754, #bad7ff);
 }
 .btn:disabled {
   opacity: 0.45;
@@ -170,10 +170,10 @@ th {
   margin-top: 13px;
 }
 :root {
-  --ink: #20223b;
-  --muted: #686d83;
-  --blue: #6346db;
-  --line: #e4e5ef;
+  --ink: light-dark(#20223b, #eff0fa);
+  --muted: light-dark(#686d83, #b8bed5);
+  --blue: var(--accent);
+  --line: light-dark(#e4e5ef, #393f58);
   --shadow: 0 3px 9px #28245606;
 }
 * {
@@ -181,7 +181,7 @@ th {
 }
 body {
   margin: 0;
-  background: #f8f9fd;
+  background: light-dark(#f8f9fd, #111423);
   color: var(--ink);
   font:
     16px/1.85 "Segoe UI",
@@ -236,10 +236,11 @@ header .shell,
   justify-content: space-between;
 }
 header {
-  background: white;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 header .shell {
+  gap: 10px;
   height: 76px;
 }
 .brand {
@@ -267,10 +268,10 @@ header .shell {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: conic-gradient(var(--blue) var(--p), #efecfb 0);
+  background: conic-gradient(var(--blue) var(--p), light-dark(#efecfb, #252c42) 0);
 }
 .ring b {
-  background: white;
+  background: var(--surface);
   border-radius: 50%;
   width: 32px;
   text-align: center;
@@ -281,7 +282,7 @@ header .shell {
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(107deg, #f0ecff, #eae6ff 58%, #dfd9ff);
+  background: linear-gradient(107deg, light-dark(#f0ecff, #302b50), light-dark(#eae6ff, #383061) 58%, light-dark(#dfd9ff, #433675));
   border-radius: 24px;
   padding: 35px 4%;
   margin: 30px 0 34px;
@@ -303,14 +304,14 @@ header .shell {
 .hero p {
   font-size: 15px;
   margin: 0 0 22px;
-  color: #555370;
+  color: light-dark(#555370, #b8bed5);
 }
 .badge,
 .chip {
   font-size: 12px;
   font-weight: 650;
-  color: #5940be;
-  background: #ffffffbd;
+  color: light-dark(#5940be, #cbbcff);
+  background: light-dark(#ffffffbd, #201d39bd);
   border-radius: 9px;
   padding: 4px 11px;
   display: inline-flex;
@@ -334,7 +335,7 @@ header .shell {
 }
 .meta {
   font-size: 14px;
-  color: #585577;
+  color: light-dark(#585577, #b8bed5);
   gap: 8px;
 }
 .hero .row {
@@ -349,9 +350,9 @@ header .shell {
   margin: 0;
 }
 .search {
-  border: 1px solid #dddfea;
+  border: 1px solid light-dark(#dddfea, #393f58);
   border-radius: 11px;
-  background: white;
+  background: var(--surface);
   padding: 7px 13px;
   color: var(--muted);
   gap: 9px;
@@ -369,17 +370,17 @@ header .shell {
   margin: 18px 0 22px;
 }
 .filters button {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   padding: 7px 15px;
   border-radius: 22px;
   font-size: 14px;
   font-weight: 550;
-  color: #595d75;
+  color: light-dark(#595d75, #b8bed5);
 }
 .filters .active,
 .filters button:hover {
-  background: var(--blue);
+  background: #6346db;
   color: white;
   border-color: var(--blue);
 }
@@ -394,7 +395,7 @@ article,
 .quizbox {
   border: 1px solid var(--line);
   border-radius: 17px;
-  background: white;
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
 .card {
@@ -419,7 +420,7 @@ article,
   border-radius: 14px;
 }
 .num {
-  color: var(--c);
+  color: light-dark(var(--c), color-mix(in srgb, var(--c), white 55%));
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -427,7 +428,7 @@ article,
 .save {
   position: relative;
   z-index: 1;
-  color: #9295ab;
+  color: light-dark(#9295ab, #b8bed5);
   padding: 6px;
   margin-left: auto;
 }
@@ -452,11 +453,11 @@ article,
 .card p {
   font-size: 14px;
   line-height: 1.95;
-  color: #62677e;
+  color: light-dark(#62677e, #b8bed5);
   margin: 0 0 19px;
 }
 .bottom {
-  border-top: 1px solid #eeeef5;
+  border-top: 1px solid light-dark(#eeeef5, #393f58);
   margin-top: auto;
   padding-top: 14px;
   font-size: 13px;
@@ -469,7 +470,7 @@ article,
   color: var(--blue);
 }
 .good {
-  color: #087d65;
+  color: light-dark(#087d65, #72e6bd);
 }
 footer {
   font-size: 13px;
@@ -504,7 +505,7 @@ footer a,
 }
 .side a:hover,
 .selected {
-  background: #eeeaff;
+  background: light-dark(#eeeaff, #302b50);
   color: var(--blue);
 }
 article {
@@ -513,10 +514,10 @@ article {
 }
 .quizbox {
   padding: 16px;
-  background: #fcfcff;
+  background: light-dark(#fcfcff, #252c42);
 }
 .opt:has(:checked) {
-  background: #eeeaff;
+  background: light-dark(#eeeaff, #302b50);
 }
 .question {
   scroll-margin: 18px;
@@ -686,7 +687,7 @@ article {
   background: #6245d8;
   color: white;
   margin-left: auto;
-  margin-right: 15px;
+  margin-right: 0;
   padding: 10px 16px;
   border-radius: 10px;
   font:

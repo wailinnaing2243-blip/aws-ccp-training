@@ -1,3 +1,5 @@
+import ThemeScript from "../../src/ThemeScript";
+import "../../src/theme.css";
 import "../../src/exam.css";
 
 export const metadata = {
@@ -5,5 +7,8 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" suppressHydrationWarning>
+    <head><ThemeScript /></head>
+    <body>{children}</body>
+  </html>;
 }

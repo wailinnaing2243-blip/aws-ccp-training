@@ -1,3 +1,4 @@
+import ThemeToggle from "./ThemeToggle";
 import React, { useEffect, useState } from "react";
 import Artwork from "./Artwork";
 import { bank, domains, weights, colors, key } from "./exam-data";
@@ -438,6 +439,7 @@ export default function Exam() {
           <a href="/">
             Study path
           </a>
+          <ThemeToggle />
         </nav>
       </header>
       <main id="app">

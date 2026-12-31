@@ -3,16 +3,16 @@
 }
 body {
   margin: 0;
-  background: #f7f8fd;
-  color: #20223b;
+  background: light-dark(#f7f8fd, #111423);
+  color: light-dark(#20223b, #eff0fa);
   font:
     16px/1.55 "Segoe UI",
     Arial,
     sans-serif;
 }
 header {
-  background: white;
-  border-bottom: 1px solid #e4e5ef;
+  background: var(--surface);
+  border-bottom: 1px solid light-dark(#e4e5ef, #393f58);
 }
 main,
 nav,
@@ -41,7 +41,7 @@ nav {
 .brand span,
 a,
 .purple {
-  color: #6346db;
+  color: var(--accent);
 }
 a {
   text-decoration: none;
@@ -54,15 +54,15 @@ main {
 section,
 aside,
 details {
-  background: white;
-  border: 1px solid #e4e5ef;
+  background: var(--surface);
+  border: 1px solid light-dark(#e4e5ef, #393f58);
   border-radius: 19px;
   padding: 26px;
   margin-bottom: 18px;
 }
 article {
-  background: linear-gradient(115deg, #f1efff, #e2dcff);
-  border: 1px solid #ddd6ff;
+  background: linear-gradient(115deg, light-dark(#f1efff, #302b50), light-dark(#e2dcff, #433675));
+  border: 1px solid light-dark(#ddd6ff, #393f58);
   padding: 38px;
   border-radius: 24px;
   position: relative;
@@ -97,7 +97,7 @@ h2 {
 small,
 p,
 footer {
-  color: #616781;
+  color: light-dark(#616781, #b8bed5);
 }
 small,
 footer {
@@ -107,7 +107,7 @@ strong {
   display: block;
   font-size: 12px;
   letter-spacing: 1.4px;
-  color: #6241cd;
+  color: light-dark(#6241cd, #cbbcff);
   text-transform: uppercase;
   margin-bottom: 13px;
 }
@@ -119,14 +119,14 @@ select {
   border-radius: 10px;
   padding: 12px 17px;
   cursor: pointer;
-  background: white;
-  color: #393956;
-  border: 1px solid #dcddec;
+  background: var(--surface);
+  color: light-dark(#393956, #eff0fa);
+  border: 1px solid light-dark(#dcddec, #393f58);
 }
 button:hover,
 select:hover {
   border-color: #775ae7;
-  background: #f6f3ff;
+  background: light-dark(#f6f3ff, #302b50);
 }
 .primary {
   background: #6245d8;
@@ -147,7 +147,7 @@ button:disabled {
   align-items: start;
 }
 .track {
-  background: #eef0f7;
+  background: light-dark(#eef0f7, #252c42);
   height: 7px;
   border-radius: 8px;
   overflow: hidden;
@@ -178,8 +178,8 @@ article p {
   font-size: 13px;
 }
 .on {
-  background: #eeeaff;
-  color: #5436c3;
+  background: light-dark(#eeeaff, #302b50);
+  color: light-dark(#5436c3, #cbbcff);
   border-color: #8468e8;
 }
 .flag {
@@ -200,8 +200,8 @@ article p {
   font-weight: 500;
 }
 .choice b {
-  border: 1px solid #d6d6e9;
-  background: white;
+  border: 1px solid light-dark(#d6d6e9, #393f58);
+  background: var(--surface);
   border-radius: 50%;
   min-width: 32px;
   line-height: 30px;
@@ -215,10 +215,10 @@ article p {
   margin-top: 26px;
 }
 .good {
-  color: #087257;
+  color: light-dark(#087257, #72e6bd);
 }
 .bad {
-  color: #b24232;
+  color: light-dark(#b24232, #ffaaa0);
 }
 summary {
   cursor: pointer;
@@ -239,7 +239,7 @@ footer {
 }
 hr {
   border: 0;
-  border-top: 1px solid #e4e5ef;
+  border-top: 1px solid light-dark(#e4e5ef, #393f58);
   margin: 20px 0;
 }
 @media (max-width: 800px) {
